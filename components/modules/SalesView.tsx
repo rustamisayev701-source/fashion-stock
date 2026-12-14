@@ -60,9 +60,19 @@ export function SalesView() {
   const { currency, warehouse } = useAppFilters();
 
   const [tab, setTab] = useState<SaleFilterTab>("all");
-  const [data, setData] = useState<SalesOverviewResponse>(() =>
-    buildMockSalesOverview()
-  );
+  const [data, setData] = useState<SalesOverviewResponse>(() => ({
+    kpis: {
+      ordersCount: 0,
+      ordersDeltaPct: 0,
+      revenueUZS: 0,
+      marginPct: 0,
+      averageCheckUZS: 0,
+      debtUZS: 0,
+      debtorsCount: 0,
+    },
+    items: [],
+    source: "backend",
+  }));
   const [newOpen, setNewOpen] = useState(false);
   const [saving, setSaving] = useState(false);
   const [toast, setToast] = useState<string | null>(null);

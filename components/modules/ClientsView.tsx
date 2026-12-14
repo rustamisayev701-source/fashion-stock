@@ -49,9 +49,19 @@ export function ClientsView() {
 
   const [segment, setSegment] = useState<ClientSegment>("all");
   const [search, setSearch] = useState("");
-  const [data, setData] = useState<ClientsOverviewResponse>(() =>
-    buildMockClientsOverview()
-  );
+  const [data, setData] = useState<ClientsOverviewResponse>(() => ({
+    kpis: {
+      activeClients: 0,
+      clientsDeltaPct: 0,
+      totalTurnoverUZS: 0,
+      turnoverDeltaPct: 0,
+      totalDebtUZS: 0,
+      debtorsCount: 0,
+      newThisMonth: 0,
+    },
+    items: [],
+    source: "backend",
+  }));
   const [addOpen, setAddOpen] = useState(false);
   const [payClient, setPayClient] = useState<ClientItem | null>(null);
   const [payAmount, setPayAmount] = useState("");

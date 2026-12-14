@@ -49,9 +49,17 @@ export function FinanceView() {
   const { locale, t } = useI18n();
   const { currency } = useAppFilters();
 
-  const [data, setData] = useState<FinanceOverviewResponse>(() =>
-    buildMockFinanceOverview()
-  );
+  const [data, setData] = useState<FinanceOverviewResponse>(() => ({
+    kpis: {
+      availableFundsUZS: 0,
+      monthlyIncomeUZS: 0,
+      monthlyExpensesUZS: 0,
+      netProfitUZS: 0,
+    },
+    accounts: [],
+    items: [],
+    source: "backend",
+  }));
   const [opModal, setOpModal] = useState<FinanceOperationType | null>(null);
   const [category, setCategory] = useState("");
   const [account, setAccount] = useState("Касса Ташкент");

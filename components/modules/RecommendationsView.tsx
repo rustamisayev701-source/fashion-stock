@@ -39,9 +39,16 @@ export function RecommendationsView() {
   const [tab, setTab] = useState<"recommendations" | "forecast">("recommendations");
   const [urgency, setUrgency] = useState<"all" | PriorityLevel>("all");
   const [search, setSearch] = useState("");
-  const [data, setData] = useState<RecommendationsOverviewResponse>(() =>
-    buildMockRecommendationsOverview()
-  );
+  const [data, setData] = useState<RecommendationsOverviewResponse>(() => ({
+    kpis: {
+      deficitSkus: 0,
+      recommendedUnits: 0,
+      estimatedCostUZS: 0,
+      lostProfitForecastUZS: 0,
+    },
+    items: [],
+    source: "backend",
+  }));
   const [orderedIds, setOrderedIds] = useState<string[]>([]);
   const [toast, setToast] = useState<string | null>(null);
 

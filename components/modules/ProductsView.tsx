@@ -70,9 +70,16 @@ export function ProductsView() {
 
   const [category, setCategory] = useState<ProductCategoryKey>("all");
   const [search, setSearch] = useState("");
-  const [data, setData] = useState<ProductsOverviewResponse>(() =>
-    buildMockProductsOverview()
-  );
+  const [data, setData] = useState<ProductsOverviewResponse>(() => ({
+    kpis: {
+      totalSku: 0,
+      inStockUnits: 0,
+      lowStockCount: 0,
+      archivedCount: 0,
+    },
+    items: [],
+    source: "backend",
+  }));
   const [addOpen, setAddOpen] = useState(false);
   const [inspectItem, setInspectItem] = useState<ProductItem | null>(null);
   const [saving, setSaving] = useState(false);

@@ -72,8 +72,27 @@ export function DashboardView() {
   const [submittingDraft, setSubmittingDraft] = useState(false);
   const [toastMsg, setToastMsg] = useState<string | null>(null);
   const [snapshot, setSnapshot] = useState<DashboardSummaryResponse>(() => ({
-    ...getDashboardSnapshot("today", "all"),
-    source: "mock",
+    kpis: {
+      sales: 0,
+      salesDeltaPct: 0,
+      unitsSold: 0,
+      grossProfit: 0,
+      grossMarginPct: 0,
+      grossDeltaPct: 0,
+      netProfit: 0,
+      expenses: 0,
+      expensesBudgetRatio: 0,
+      clientDebts: 0,
+      debtorsCount: 0,
+      stockValue: 0,
+      stockUnits: 0,
+    },
+    chart: [],
+    popularModels: [],
+    lowStock: [],
+    recentSales: [],
+    lastUpdated: "",
+    source: "backend",
   }));
 
   useEffect(() => {
@@ -226,7 +245,7 @@ export function DashboardView() {
             <CardDescription>{t.dashboard.popularModels.subtitle}</CardDescription>
           </CardHeader>
           <CardContent className="flex flex-1 flex-col justify-between gap-3.5">
-            {snapshot.popularModels.map((model) => (
+            {snapshot.popularModels?.map((model) => (
               <div
                 key={model.id}
                 className="flex items-center justify-between gap-3 rounded-xl p-1.5 transition-colors hover:bg-[var(--bg-subtle)]/50"
@@ -282,7 +301,7 @@ export function DashboardView() {
                 </TableRow>
               </TableHeader>
               <TableBody>
-                {snapshot.lowStock.map((item) => (
+                {snapshot.lowStock?.map((item) => (
                   <TableRow key={item.id}>
                     <TableCell className="font-mono text-[12px] font-semibold text-[var(--text-primary)]">
                       {item.sku}
@@ -345,7 +364,7 @@ export function DashboardView() {
                 </TableRow>
               </TableHeader>
               <TableBody>
-                {snapshot.recentSales.map((sale) => (
+                {snapshot.recentSales?.map((sale) => (
                   <TableRow key={sale.id}>
                     <TableCell>
                       <div className="font-semibold text-[var(--text-primary)]">

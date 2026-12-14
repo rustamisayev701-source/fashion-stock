@@ -41,12 +41,25 @@ function MiniSparkline({ color, trend }: { color: string; trend: "up" | "down" }
 export function ReportsView() {
   const { locale, t } = useI18n();
   const [tab, setTab] = useState<ReportTab>("summary");
-  const [data, setData] = useState<ReportsOverviewResponse>(() =>
-    buildMockReportsOverview()
-  );
+  const [data, setData] = useState<ReportsOverviewResponse>(() => ({
+    kpis: {
+      revenueMln: 0,
+      revenueDeltaPct: 0,
+      grossMarginPct: 0,
+      turnoverDays: 0,
+      topModelNameRu: "—",
+      topModelNameUz: "—",
+      topModelUnits: 0,
+    },
+    chart: [],
+    categories: [],
+    topModels: [],
+    skuTurnover: [],
+    source: "backend",
+  }));
   const [toast, setToast] = useState<string | null>(null);
 
-  const chartData = getDashboardSnapshot("today", "all").chart;
+  const chartData: never[] = [];
 
   useEffect(() => {
     let active = true;

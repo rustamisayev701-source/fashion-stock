@@ -62,9 +62,19 @@ export function WarehouseView() {
   const { locale, t } = useI18n();
   const { warehouse, setWarehouse, currency } = useAppFilters();
 
-  const [data, setData] = useState<WarehouseOverviewResponse>(() =>
-    buildMockWarehouseOverview(warehouse)
-  );
+  const [data, setData] = useState<WarehouseOverviewResponse>(() => ({
+    kpis: {
+      totalValueUZS: 0,
+      totalUnits: 0,
+      receivedUnits: 0,
+      shippedUnits: 0,
+      reservedUnits: 0,
+    },
+    items: [],
+    matrix: [],
+    movements: [],
+    source: "backend",
+  }));
   const [syncing, setSyncing] = useState(false);
   const [actionModal, setActionModal] = useState<ActionType | null>(null);
   const [sku, setSku] = useState("COAT-01-BLK");

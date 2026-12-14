@@ -42,9 +42,16 @@ const STATUS_BADGE: Record<StaffStatus, "success" | "warning"> = {
 export function StaffView() {
   const { locale, t } = useI18n();
   const [tab, setTab] = useState<StaffTab>("all");
-  const [data, setData] = useState<StaffOverviewResponse>(() =>
-    buildMockStaffOverview()
-  );
+  const [data, setData] = useState<StaffOverviewResponse>(() => ({
+    kpis: {
+      totalStaff: 0,
+      salesManagers: 0,
+      warehouseStaff: 0,
+      activeNow: 0,
+    },
+    items: [],
+    source: "backend",
+  }));
   const [addOpen, setAddOpen] = useState(false);
   const [saving, setSaving] = useState(false);
   const [toast, setToast] = useState<string | null>(null);

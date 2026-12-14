@@ -54,9 +54,17 @@ export function PurchasesView() {
 
   const [tab, setTab] = useState<PurchaseTab>("all");
   const [search, setSearch] = useState("");
-  const [data, setData] = useState<PurchasesOverviewResponse>(() =>
-    buildMockPurchasesOverview()
-  );
+  const [data, setData] = useState<PurchasesOverviewResponse>(() => ({
+    kpis: {
+      inTransitUnits: 0,
+      inTransitValueUZS: 0,
+      expectedBatches: 0,
+      monthlyTotalUZS: 0,
+      paidPercent: 0,
+    },
+    items: [],
+    source: "backend",
+  }));
   const [createOpen, setCreateOpen] = useState(false);
   const [saving, setSaving] = useState(false);
   const [toast, setToast] = useState<string | null>(null);

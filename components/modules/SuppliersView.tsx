@@ -46,9 +46,16 @@ export function SuppliersView() {
 
   const [tab, setTab] = useState<SupplierTab>("all");
   const [search, setSearch] = useState("");
-  const [data, setData] = useState<SuppliersOverviewResponse>(() =>
-    buildMockSuppliersOverview()
-  );
+  const [data, setData] = useState<SuppliersOverviewResponse>(() => ({
+    kpis: {
+      totalSuppliers: 0,
+      activeContracts: 0,
+      totalDebtUZS: 0,
+      received30DaysUnits: 0,
+    },
+    items: [],
+    source: "backend",
+  }));
   const [addOpen, setAddOpen] = useState(false);
   const [saving, setSaving] = useState(false);
   const [toast, setToast] = useState<string | null>(null);

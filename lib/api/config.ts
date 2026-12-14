@@ -7,7 +7,7 @@ function cleanBaseUrl(value: string | undefined, fallback: string): string {
 const GENERAL_DEFAULT = cleanBaseUrl(
   process.env.NEXT_PUBLIC_BASE_URL_GENERAL ||
     process.env.NEXT_PUBLIC_API_BASE_URL,
-  "http://localhost:8000/api/v1"
+  "http://127.0.0.1:8000/api"
 );
 
 /**
@@ -112,39 +112,39 @@ export const API_ENDPOINTS = {
     me: "/auth/me",
   },
   dashboard: {
-    summary: "/dashboard/summary",
+    summary: "/dashboard/",
   },
   products: {
-    list: "/products",
-    detail: (id: string) => `/products/${id}`,
-    create: "/products",
-    update: (id: string) => `/products/${id}`,
-    remove: (id: string) => `/products/${id}`,
+    list: "/products/",
+    detail: (id: string) => `/products/${id}/`,
+    create: "/products/",
+    update: (id: string) => `/products/${id}/`,
+    remove: (id: string) => `/products/${id}/`,
   },
   sales: {
-    list: "/sales",
-    create: "/sales",
-    detail: (id: string) => `/sales/${id}`,
+    list: "/sales/",
+    create: "/sales/",
+    detail: (id: string) => `/sales/${id}/`,
   },
   warehouse: {
-    overview: "/warehouse/overview",
-    transfer: "/warehouse/transfers",
-    intake: "/warehouse/intakes",
-    inventory: "/warehouse/inventories",
+    overview: "/stocks/",
+    transfer: "/stock-movements/",
+    intake: "/stock-movements/",
+    inventory: "/stocks/",
   },
   clients: {
-    list: "/clients",
-    create: "/clients",
-    payDebt: (id: string) => `/clients/${id}/payments`,
+    list: "/clients/",
+    create: "/clients/",
+    payDebt: (id: string) => `/clients/${id}/`,
   },
   purchases: {
-    list: "/purchases",
-    create: "/purchases",
-    createDraft: "/purchases/drafts",
+    list: "/import-orders/",
+    create: "/import-orders/",
+    createDraft: "/import-orders/",
   },
   suppliers: {
-    list: "/suppliers",
-    create: "/suppliers",
+    list: "/suppliers/",
+    create: "/suppliers/",
   },
   finance: {
     summary: "/finance/summary",
